@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.pt
+*.pkl
+*.npz
+*.log
+.venv/
+venv/
+.idea/
+.vscode/
+
+# runtime outputs
+work/
+ckpts/
+logs/
+preds/
+manuscript/
+_smokedata/
+
+# data (provided separately)
+data/masif_water/
+data/clean/
