@@ -220,3 +220,7 @@ python tests/test_drift.py
 python tests/test_110_arms.py
 python tests/test_139_site.py
 ```
+
+## License
+
+MIT, see `LICENSE`. The license covers the code and the trained weights in `weights/`.
