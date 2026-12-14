@@ -1,6 +1,8 @@
 __pycache__/
 *.py[cod]
 *.pt
+!weights/**/*.pt
+!weights/*.pt
 *.pkl
 *.npz
 *.log

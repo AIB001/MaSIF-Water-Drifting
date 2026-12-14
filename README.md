@@ -17,6 +17,7 @@ scripts/    train.py                  generator training
             make_splits.py            rebuild the training / validation / development id lists
             01, 02, 09, 90, 91, 93, 97*, 100    data preparation (section 0)
 data/splits/  id lists
+weights/    trained weights
 tests/      CPU tests
 ```
 
@@ -50,6 +51,26 @@ The id lists in `data/splits/` are:
 | `x27_off`, `x27_rk` | training of the offset and rank models |
 | `dev_x27` (+ `_q1`..`_q4`, `dev_early26`, `wf_validation_lig`) | development evaluation |
 | `wf_fair`, `t2026_late_lig` | test sets |
+
+## Trained weights
+
+`weights/` holds the trained models of sections 1-3:
+
+| file | model |
+|---|---|
+| `generator.pt` | generator (section 1) |
+| `ranker_ref/best.pt` | reference ranker (section 2) |
+| `ro_sa/ep06.pt` | point-wise ranker sa (section 2) |
+| `site_off/best.pt`, `site_rk/best.pt` | offset and rank models (section 3) |
+
+Prediction and evaluation on a list with these weights (here `dev_x27`):
+
+```
+python scripts/139_site_ranker.py --phase sites --sa-ckpt weights/ro_sa/ep06.pt --ref-ckpt weights/ranker_ref/best.pt \
+  --surf-dir /nonexistent --atom-dir /nonexistent --cache-dir /nonexistent --split dev_x27 --site-dir work/sites_dev
+python scripts/139_site_ranker.py --phase eval --site-dir work/sites_dev --ckpt-prefix weights/site_ \
+  --split dev_x27 --tag rk --offset-tag off --out-json work/results/dev.json
+```
 
 ## 0. Data preparation
 
